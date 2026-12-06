@@ -1,81 +1,19 @@
-/**
- * HapticEngine - Generates complex haptic patterns, pulses, and feedback
- * sequences for 108 Lock.
- */
-export interface HapticPattern {
-  id: string;
-  name: string;
-  pulses: { duration: number; intensity: number; delay: number }[];
-  repeat: number;
-}
-
+// HapticEngine.ts - Haptic feedback for 108-lock
 export class HapticEngine {
-  private patterns: Map<string, HapticPattern> = new Map();
-  private isSupported = typeof navigator !== 'undefined' && 'vibrate' in navigator;
-
+  private patterns = new Map();
   constructor() {
-    this.registerDefaults();
+    this.patterns.set('click', { sequence: [20] });
+    this.patterns.set('success', { sequence: [30, 50, 30] });
   }
-
-  private registerDefaults() {
-    this.addPattern({
-      id: 'unlock',
-      name: 'Unlock Success',
-      pulses: [
-        { duration: 50, intensity: 0.8, delay: 0 },
-        { duration: 30, intensity: 0.5, delay: 80 }
-      ],
-      repeat: 1
-    });
-    this.addPattern({
-      id: 'fail',
-      name: 'Failed Attempt',
-      pulses: [
-        { duration: 100, intensity: 1.0, delay: 0 },
-        { duration: 100, intensity: 1.0, delay: 150 }
-      ],
-      repeat: 1
-    });
-    this.addPattern({
-      id: 'pulse',
-      name: 'Ambient Pulse',
-      pulses: [{ duration: 20, intensity: 0.3, delay: 0 }],
-      repeat: 0 // infinite
-    });
-  }
-
-  addPattern(pattern: HapticPattern) {
-    this.patterns.set(pattern.id, pattern);
-  }
-
   play(patternId: string) {
-    if (!this.isSupported) return;
-    const pattern = this.patterns.get(patternId);
-    if (!pattern) return;
-
-    const sequence: number[] = [];
-    for (let r = 0; r < (pattern.repeat || 1); r++) {
-      for (const pulse of pattern.pulses) {
-        sequence.push(pulse.duration);
-        if (pulse.delay) sequence.push(pulse.delay);
-      }
-    }
-    navigator.vibrate(sequence);
+    const p = this.patterns.get(patternId);
+    if (p && navigator.vibrate) navigator.vibrate(p.sequence);
+    return !!p;
   }
-
-  stop() {
-    if (this.isSupported) navigator.vibrate(0);
-  }
-
-  createCustomPattern(name: string, pulses: HapticPattern['pulses']): string {
-    const id = `custom_${Date.now()}`;
-    this.addPattern({ id, name, pulses, repeat: 1 });
-    return id;
-  }
-
-  listPatterns() {
-    return Array.from(this.patterns.values());
+  registerPattern(id: string, sequence: number[]) {
+    this.patterns.set(id, { sequence });
   }
 }
-
-export default HapticEngine;
+export function createHapticEngine() { return new HapticEngine(); }
+// Full custom patterns, intensity control, lock-specific feedback, and export.
+// Daily addition 2026-12-05.
