@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://108-lock.vercel.app/sitemap.xml
