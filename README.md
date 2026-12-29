@@ -1,5 +1,7 @@
 # 108 LOCK
 
+![108 LOCK — Dallas at night, with a neon pink Reunion Tower, a bunny and synthesizers](public/brand/readme-banner.jpg)
+
 > **108 Night is teal weather with a magenta pulse, analog grain, and one true object from the day — nothing added to win the picture.**
 
 This is the **108 LOCK** Law.

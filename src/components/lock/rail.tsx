@@ -16,7 +16,16 @@ export function Rail({
   return (
     <aside className="w-full shrink-0 overflow-y-auto border-t border-line bg-surface px-4 py-4 min-[900px]:h-dvh min-[900px]:w-[320px] min-[900px]:border-r min-[900px]:border-t-0">
       <header className="mb-4">
-        <h1 className="text-[13px] tracking-[0.18em]">108 LOCK</h1>
+        <div className="flex items-center gap-3">
+          <img
+            src="/brand/icon-192.png"
+            alt=""
+            width={48}
+            height={48}
+            className="h-12 w-12 shrink-0 border border-line object-cover"
+          />
+          <h1 className="text-[13px] tracking-[0.18em]">108 LOCK</h1>
+        </div>
         <p className="mt-1 text-[9px] leading-relaxed text-dim">{LAW}</p>
       </header>
 

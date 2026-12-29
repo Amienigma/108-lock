@@ -1,1 +1,6 @@
-{"title":"108 LOCK","card":"custom"}
+{
+  "title": "108 LOCK",
+  "card": "custom",
+  "publicHost": "108-lock.vercel.app",
+  "imageVersion": "dallas-20261228"
+}

@@ -45,9 +45,14 @@ export function PreviewStage({ graded, original, rev, onFile }: Props) {
           onFile={onFile}
           className="relative flex aspect-[4/5] w-full max-w-[520px] cursor-pointer items-center justify-center border border-line"
         >
-          <span className="pointer-events-none absolute inset-0 m-auto h-px w-1/2 bg-line" />
-          <span className="pointer-events-none absolute inset-0 m-auto h-1/2 w-px bg-line" />
-          <p className="pointer-events-none relative z-10 text-center text-[11px] tracking-[0.14em] text-dim">
+          <img
+            src="/brand/dallas-cover.webp"
+            alt="Dallas skyline at night with a neon pink Reunion Tower, a bunny and synthesizers on a ledge"
+            width={1408}
+            height={1760}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center"
+          />
+          <p className="pointer-events-none absolute bottom-4 left-1/2 z-[1] w-max -translate-x-1/2 border border-line bg-black/80 px-4 py-2 text-center text-[11px] tracking-[0.14em] text-white">
             WAIT FOR A STILL.
             <br />
             TAP TO LOAD.

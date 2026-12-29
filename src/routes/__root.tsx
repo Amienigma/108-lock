@@ -20,10 +20,14 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#07090a" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", href: "/favicon.ico?v=dallas-20261228", sizes: "16x16 32x32 48x48" },
+      { rel: "icon", type: "image/png", sizes: "16x16", href: "/brand/icon-16.png" },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/brand/icon-32.png" },
+      { rel: "icon", type: "image/png", sizes: "48x48", href: "/brand/icon-48.png" },
+      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg?v=dallas-20261228" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
-      { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/__grok/icon-180.png?v=dallas-20261228" },
     ],
   }),
   component: () => (
