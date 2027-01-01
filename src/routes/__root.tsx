@@ -4,7 +4,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
 import { Analytics } from "@vercel/analytics/react";
 
-const APP_NAME = "108 LOCK";
+const APP_NAME = "108 LOCK™";
 
 export const Route = createRootRoute({
   head: () => ({

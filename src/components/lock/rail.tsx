@@ -24,9 +24,10 @@ export function Rail({
             height={48}
             className="h-12 w-12 shrink-0 border border-line object-cover"
           />
-          <h1 className="text-[13px] tracking-[0.18em]">108 LOCK</h1>
+          <h1 className="text-[13px] tracking-[0.18em]">108 LOCK™</h1>
         </div>
         <p className="mt-1 text-[9px] leading-relaxed text-dim">{LAW}</p>
+        <p className="mt-2 text-[9px] leading-relaxed text-dim">PrairieShadowAi™ · The Original Enigma Studios™</p>
       </header>
 
       <section className="lock-sec">
